@@ -194,7 +194,7 @@
 .details-card {
   padding: 4rem 3rem;
   text-align: center;
-  border-radius: 4px;
+  border-radius: 24px;
 }
 
 .detail-item {
@@ -245,17 +245,28 @@
 }
 
 .map-container {
+  position: relative;
   width: 100%;
   height: 500px;
-  border-radius: 4px;
+  border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(26, 36, 33, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.3); /* Subtle gold accent border */
+  background-color: var(--color-bg-alt);
 }
 
 .map-container iframe {
   width: 100%;
   height: 100%;
   border: none;
+  /* Apply an Ivory/Forest Green tint using CSS filters */
+  filter: grayscale(85%) sepia(40%) hue-rotate(75deg) contrast(95%) brightness(95%);
+  transition: filter 0.5s ease;
+}
+
+.map-container iframe:hover {
+  /* Reveal a bit more true color on hover for better readability */
+  filter: grayscale(20%) sepia(10%) hue-rotate(0deg) contrast(100%) brightness(100%);
 }
 
 /* Gallery Section */
@@ -269,7 +280,7 @@
 .gallery-item {
   position: relative;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 24px;
   box-shadow: 0 10px 30px rgba(26, 36, 33, 0.05);
 }
 
@@ -291,35 +302,6 @@
 .img-3 { grid-column: span 5; grid-row: span 2; height: 500px; }
 .img-4 { grid-column: span 7; grid-row: span 1; height: 350px; }
 .img-5 { grid-column: span 12; grid-row: span 2; height: 600px; }
-
-/* Navigation */
-.floating-nav {
-  position: fixed;
-  top: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 2.5rem;
-  padding: 1rem 3rem;
-  border-radius: 50px;
-  z-index: 100;
-  pointer-events: auto;
-}
-
-.floating-nav a {
-  text-decoration: none;
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition: color 0.3s ease;
-}
-
-.floating-nav a:hover {
-  color: var(--color-accent);
-}
 
 /* Countdown Section */
 .countdown-section {
@@ -378,19 +360,6 @@
 
 /* Responsive */
 @media (max-width: 900px) {
-  .floating-nav {
-    top: auto;
-    bottom: max(2rem, env(safe-area-inset-bottom));
-    padding: 1rem 1.5rem;
-    gap: 1.5rem;
-    width: 90%;
-    justify-content: center;
-  }
-
-  .floating-nav a {
-    font-size: 0.75rem;
-  }
-
   .countdown-grid {
     gap: 2rem;
   }

@@ -140,18 +140,6 @@ function App() {
         )}
       </AnimatePresence>
 
-      {/* Navigation */}
-      <motion.nav 
-        className="floating-nav glass-panel"
-        initial={{ opacity: 0, y: -20, x: "-50%" }}
-        animate={{ opacity: hasEntered ? 1 : 0, y: hasEntered ? 0 : -20, x: "-50%" }}
-        transition={{ duration: 1, delay: 1 }}
-      >
-        <a href="#home">Home</a>
-        <a href="#details">Details</a>
-        <a href="#gallery">Gallery</a>
-      </motion.nav>
-
       {/* Hero Section */}
       <section className="hero" id="home">
         <motion.div className="hero-overlay-bg" style={{ y }} />
