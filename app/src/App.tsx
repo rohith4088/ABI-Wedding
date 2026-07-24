@@ -9,12 +9,53 @@ function App() {
   const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const targetDate = new Date("2026-09-19T18:00:00").getTime();
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0
+  });
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((difference % (1000 * 60)) / 1000)
+        });
+      } else {
+        clearInterval(interval);
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   // Fallback for mobile: iOS Safari sometimes refuses to load video data until user interaction.
   // This ensures the button appears after 2.5 seconds regardless.
   useEffect(() => {
     const timer = setTimeout(() => setIsVideoLoaded(true), 2500);
     return () => clearTimeout(timer);
   }, []);
+
+  // Auto-scroll to details after 5 seconds of entering
+  useEffect(() => {
+    if (hasEntered) {
+      const timer = setTimeout(() => {
+        // Only auto-scroll if they are still at the top
+        if (window.scrollY < 100) {
+          document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 10000);
+      return () => clearTimeout(timer);
+    }
+  }, [hasEntered]);
 
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
@@ -99,8 +140,20 @@ function App() {
         )}
       </AnimatePresence>
 
+      {/* Navigation */}
+      <motion.nav 
+        className="floating-nav glass-panel"
+        initial={{ opacity: 0, y: -20, x: "-50%" }}
+        animate={{ opacity: hasEntered ? 1 : 0, y: hasEntered ? 0 : -20, x: "-50%" }}
+        transition={{ duration: 1, delay: 1 }}
+      >
+        <a href="#home">Home</a>
+        <a href="#details">Details</a>
+        <a href="#gallery">Gallery</a>
+      </motion.nav>
+
       {/* Hero Section */}
-      <section className="hero">
+      <section className="hero" id="home">
         <motion.div className="hero-overlay-bg" style={{ y }} />
         <video 
           ref={videoRef}
@@ -149,8 +202,36 @@ function App() {
         </motion.div>
       </section>
 
+      {/* Countdown Section */}
+      <section className="countdown-section">
+        <motion.div 
+          className="countdown-grid"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeInUp}
+        >
+          <div className="countdown-item">
+            <span className="countdown-value">{timeLeft.days}</span>
+            <span className="countdown-label">Days</span>
+          </div>
+          <div className="countdown-item">
+            <span className="countdown-value">{timeLeft.hours}</span>
+            <span className="countdown-label">Hours</span>
+          </div>
+          <div className="countdown-item">
+            <span className="countdown-value">{timeLeft.minutes}</span>
+            <span className="countdown-label">Mins</span>
+          </div>
+          <div className="countdown-item">
+            <span className="countdown-value">{timeLeft.seconds}</span>
+            <span className="countdown-label">Secs</span>
+          </div>
+        </motion.div>
+      </section>
+
       {/* Details Section */}
-      <section className="section">
+      <section className="section" id="details">
         <motion.div 
           className="section-header"
           initial="hidden"
@@ -213,7 +294,7 @@ function App() {
       </section>
 
       {/* Gallery Section */}
-      <section className="section">
+      <section className="section" id="gallery">
         <motion.div 
           className="section-header"
           initial="hidden"

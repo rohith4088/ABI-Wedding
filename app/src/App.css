@@ -292,6 +292,67 @@
 .img-4 { grid-column: span 7; grid-row: span 1; height: 350px; }
 .img-5 { grid-column: span 12; grid-row: span 2; height: 600px; }
 
+/* Navigation */
+.floating-nav {
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2.5rem;
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.floating-nav a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+}
+
+.floating-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* Countdown Section */
+.countdown-section {
+  padding: 6rem 2rem;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  display: flex;
+  justify-content: center;
+}
+
+.countdown-grid {
+  display: flex;
+  gap: 5rem;
+  text-align: center;
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.countdown-label {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
 /* Footer */
 .footer {
   background-color: var(--color-text);
@@ -317,6 +378,27 @@
 
 /* Responsive */
 @media (max-width: 900px) {
+  .floating-nav {
+    top: auto;
+    bottom: max(2rem, env(safe-area-inset-bottom));
+    padding: 1rem 1.5rem;
+    gap: 1.5rem;
+    width: 90%;
+    justify-content: center;
+  }
+
+  .floating-nav a {
+    font-size: 0.75rem;
+  }
+
+  .countdown-grid {
+    gap: 2rem;
+  }
+  
+  .countdown-value {
+    font-size: 2.5rem;
+  }
+
   .details-grid {
     grid-template-columns: 1fr;
     gap: 3rem;
