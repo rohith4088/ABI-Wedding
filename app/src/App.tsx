@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, useMotionValueEvent } from 'framer-motion';
 import { Calendar, MapPin, Clock, Volume2, VolumeX, CalendarPlus, ChevronDown } from 'lucide-react';
 import './App.css';
@@ -8,6 +8,13 @@ function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Fallback for mobile: iOS Safari sometimes refuses to load video data until user interaction.
+  // This ensures the button appears after 2.5 seconds regardless.
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVideoLoaded(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
