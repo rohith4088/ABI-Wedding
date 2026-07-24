@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+:root {
+  --color-bg: #F8F6F0; /* Soft Ivory */
+  --color-bg-alt: #EBE7DF; /* Deeper Ivory */
+  --color-text: #1A2421; /* Deep Forest Green / Almost Black */
+  --color-text-light: #4A5D4E; /* Sage / Olive */
+  --color-accent: #C5A059; /* Muted Gold */
+  
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Utilities */
+.glass-panel {
+  background: rgba(248, 246, 240, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(248, 246, 240, 0.5);
+  box-shadow: 0 8px 32px rgba(26, 36, 33, 0.1);
+}
+
+.text-gold {
+  color: var(--color-accent);
+}
+
+.bg-gold {
+  background-color: var(--color-accent);
+}
+
+.divider {
+  width: 1px;
+  height: 60px;
+  background-color: var(--color-accent);
+  margin: 2rem auto;
+}

@@ -1,0 +1,333 @@
+/* App.css */
+.app-container {
+  overflow-x: hidden;
+}
+
+/* Loader Screen */
+.loader-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-bg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-monogram {
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  color: var(--color-text);
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+
+.enter-btn {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  padding: 1rem 2.5rem;
+  color: var(--color-text);
+  border: 1px solid rgba(26, 36, 33, 0.2);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.enter-btn:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-overlay-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-text);
+  z-index: -3;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 36, 33, 0.4),
+    rgba(26, 36, 33, 0.7)
+  );
+  z-index: -1;
+}
+
+.hero-content {
+  text-align: center;
+  color: #F8F6F0;
+  z-index: 1;
+  padding: 2rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-accent);
+}
+
+.hero-title {
+  font-size: 5rem;
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero-date {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  margin-top: 2rem;
+  opacity: 0.9;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  /* The animation from framer-motion will handle the Y translation, 
+     so we only center it on X. Framer motion applies transform styling directly. */
+  margin-left: -16px; /* half of the 32px icon width */
+  color: var(--color-accent);
+  z-index: 10;
+}
+
+.audio-btn {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 246, 240, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F8F6F0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(26, 36, 33, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.audio-btn:hover {
+  background: rgba(26, 36, 33, 0.6);
+  transform: scale(1.05);
+}
+
+/* Section Common */
+.section {
+  padding: 8rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-title {
+  font-size: 3rem;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.section-subtitle {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+}
+
+/* Details Section */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.details-card {
+  padding: 4rem 3rem;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.detail-item {
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.detail-item:last-child {
+  margin-bottom: 0;
+}
+
+.detail-icon {
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.detail-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-text {
+  color: var(--color-text-light);
+  font-size: 1.1rem;
+}
+
+.calendar-btn {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background-color: transparent;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.calendar-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.map-container {
+  width: 100%;
+  height: 500px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(26, 36, 33, 0.08);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Gallery Section */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  grid-auto-flow: dense;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(26, 36, 33, 0.05);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.7s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Masonry approximation with Grid */
+.img-1 { grid-column: span 7; grid-row: span 2; height: 500px; }
+.img-2 { grid-column: span 5; grid-row: span 1; height: 350px; }
+.img-3 { grid-column: span 5; grid-row: span 2; height: 500px; }
+.img-4 { grid-column: span 7; grid-row: span 1; height: 350px; }
+.img-5 { grid-column: span 12; grid-row: span 2; height: 600px; }
+
+/* Footer */
+.footer {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.footer-names {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-style: italic;
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+}
+
+.footer-thanks {
+  font-family: var(--font-sans);
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .img-1, .img-2, .img-3, .img-4, .img-5 {
+    grid-column: span 12;
+    height: 400px;
+  }
+}
