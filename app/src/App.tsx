@@ -105,6 +105,7 @@ function App() {
         <video 
           ref={videoRef}
           className="hero-video" 
+          preload="auto"
           autoPlay={false} 
           loop 
           muted={!hasEntered || isMuted}
